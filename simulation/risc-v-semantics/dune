@@ -1,0 +1,8 @@
+; Auto-generated RISC-V ITree semantics from Coq extraction
+; Do not edit manually - regenerate with: make extract
+
+(library
+ (name riscv_semantics)
+ (wrapped false)
+ (libraries zarith)
+ (flags (:standard -w -32..39)))

@@ -1,0 +1,20 @@
+
+csr_test.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+80000000 <_start>:
+80000000:	f1402573          	csrr	a0,mhartid
+80000004:	00000293          	li	t0,0
+80000008:	00551663          	bne	a0,t0,80000014 <fail>
+8000000c:	00000513          	li	a0,0
+80000010:	00c0006f          	j	8000001c <halt>
+
+80000014 <fail>:
+80000014:	00100513          	li	a0,1
+80000018:	0040006f          	j	8000001c <halt>
+
+8000001c <halt>:
+8000001c:	00000073          	ecall
+80000020:	ffdff06f          	j	8000001c <halt>

@@ -1,0 +1,7 @@
+(coq.theory
+  (name RiscVITree.application)
+  (package coq-risc-v-itree-app)
+  (theories ITree stdpp RecordUpdate Ltac2 ExtLib Paco Stdlib Flocq mathcomp.ssreflect SimpleIO QuickChick Ceres HB elpi RiscVITree)
+  (flags :standard -R %{env:PWD=.}/vellvm/src/rocq Vellvm -R %{env:PWD=.}/koika/_build/default/coq Koika -R %{env:PWD=.}/koika/_build/default/examples/rv rv))
+
+(include_subdirs qualified)

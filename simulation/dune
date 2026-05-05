@@ -1,0 +1,17 @@
+; RISC-V ITree Simulator
+; Build with: dune build --root .
+; Run with: dune exec ./riscv_sim.exe -- <elf_file>
+
+; Main simulator executable
+(executable
+ (name riscv_sim)
+ (modules elf_loader riscv_sim)
+ (libraries zarith riscv_semantics)
+ (ocamlopt_flags (:standard -O3 -w -32..39)))
+
+; ELF dump utility for debugging
+(executable
+ (name elf_dump)
+ (modules elf_loader elf_dump)
+ (libraries))
+
